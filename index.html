@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoPulse India — Two-Wheeler Service, Insurance & Resale Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .tab-idle { background: #ffffff; color: #334155; border-color: #cbd5e1; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0 text-sm">
+          MP
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-slate-900 leading-tight truncate">MotoPulse India</div>
+          <div class="text-xs text-slate-500 truncate">Service • Insurance • Used Bikes • Partners</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openGuideBtn" type="button" class="text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition">
+          Owner Setup
+        </button>
+        <button id="navPartnerBtn" type="button" class="text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white transition">
+          Join Partner
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-slate-950 text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2.5 py-1 rounded-full mb-4">
+          Zero-Inventory Two-Wheeler Network
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          Book trusted bike service, renew insurance, or check resale value in 30 seconds.
+        </h1>
+        <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+          No showrooms. No middleman calls. Requests go directly to verified local mechanics, POSP insurance advisors, and buyers.
+        </p>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Choose a service">
+        <button type="button" data-tab="service" class="mode-tab tab-active text-sm font-semibold px-4 py-2.5 rounded-xl border transition">
+          Book Service
+        </button>
+        <button type="button" data-tab="insurance" class="mode-tab tab-idle text-sm font-semibold px-4 py-2.5 rounded-xl border transition">
+          Renew Insurance
+        </button>
+        <button type="button" data-tab="valuation" class="mode-tab tab-idle text-sm font-semibold px-4 py-2.5 rounded-xl border transition">
+          Bike Value Check
+        </button>
+        <button type="button" data-tab="partner" class="mode-tab tab-idle text-sm font-semibold px-4 py-2.5 rounded-xl border transition">
+          Earn as Partner
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-8 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+      <!-- Left: Interactive Panel -->
+      <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6">
+
+        <!-- TAB 1: Service Booking -->
+        <section id="panel-service" class="tab-panel">
+          <div class="mb-5">
+            <h2 class="text-xl font-bold text-slate-900">Request Doorstep or Garage Service</h2>
+            <p class="text-sm text-slate-500 mt-1">We route your request to a nearby independent partner mechanic. No spam calls.</p>
+          </div>
+          <form id="serviceForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="svcCity" class="block text-xs font-semibold text-slate-700 mb-1">City</label>
+                <input id="svcCity" type="text" required value="Bengaluru" placeholder="e.g. Bengaluru, Pune, Delhi" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="svcArea" class="block text-xs font-semibold text-slate-700 mb-1">Pincode / Area</label>
+                <input id="svcArea" type="text" required placeholder="e.g. 560034 / Koramangala" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="svcBike" class="block text-xs font-semibold text-slate-700 mb-1">Brand &amp; Model</label>
+                <input id="svcBike" type="text" required placeholder="e.g. Honda Activa 6G / Classic 350" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="svcType" class="block text-xs font-semibold text-slate-700 mb-1">Service Type</label>
+                <select id="svcType" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="General Service + Oil Change">General Service + Oil Change</option>
+                  <option value="Doorstep Breakdown / Puncture">Doorstep Breakdown / Puncture</option>
+                  <option value="Battery / Tyre Replacement">Battery / Tyre Replacement</option>
+                  <option value="Used Bike Pre-Purchase Check">Used Bike Pre-Purchase Check</option>
+                  <option value="EV Scooter Checkup">EV Scooter Checkup</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="svcName" class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
+                <input id="svcName" type="text" required placeholder="Full name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="svcPhone" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Number</label>
+                <input id="svcPhone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+              Send Service Request
+            </button>
+          </form>
+        </section>
+
+        <!-- TAB 2: Insurance Renewal -->
+        <section id="panel-insurance" class="tab-panel hidden">
+          <div class="mb-5">
+            <h2 class="text-xl font-bold text-slate-900">Two-Wheeler Insurance Renewal</h2>
+            <p class="text-sm text-slate-500 mt-1">Compare Own-Damage &amp; Third-Party cover with add-ons via certified POSP partners.</p>
+          </div>
+          <form id="insForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="insReg" class="block text-xs font-semibold text-slate-700 mb-1">Registration Number</label>
+                <input id="insReg" type="text" required placeholder="e.g. KA01AB1234" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="insPlan" class="block text-xs font-semibold text-slate-700 mb-1">Cover Preference</label>
+                <select id="insPlan" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="Comprehensive (TP + Own Damage)">Comprehensive (TP + Own Damage)</option>
+                  <option value="Own Damage Renewal + Zero Dep">Own Damage Renewal + Zero Dep</option>
+                  <option value="Third-Party Only">Third-Party Only</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="insExpiry" class="block text-xs font-semibold text-slate-700 mb-1">Policy Expiry Status</label>
+                <select id="insExpiry" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="Expiring within 30 days">Expiring within 30 days</option>
+                  <option value="Already expired">Already expired</option>
+                  <option value="Expiring later (Reminder only)">Expiring later (Set reminder)</option>
+                </select>
+              </div>
+              <div>
+                <label for="insPhone" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp / Email</label>
+                <input id="insPhone" type="text" required placeholder="Phone or email for quote link" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900 leading-relaxed">
+              <strong>Note (IRDAI update):</strong> From Dec 2026, two-wheeler policies follow a 4-section option structure (Third-Party, Passenger liability, Owner-driver PA, Own Damage). Always review your Customer Information Sheet before paying.
+            </div>
+            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+              Get Renewal Quote Link
+            </button>
+          </form>
+        </section>
+
+        <!-- TAB 3: Resale Valuation Calculator -->
+        <section id="panel-valuation" class="tab-panel hidden">
+          <div class="mb-5">
+            <h2 class="text-xl font-bold text-slate-900">Instant Used Two-Wheeler Estimator</h2>
+            <p class="text-sm text-slate-500 mt-1">Rough market band based on depreciation rules before you buy or sell.</p>
+          </div>
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="valPrice" class="block text-xs font-semibold text-slate-700 mb-1">Original On-Road Price (₹)</label>
+                <input id="valPrice" type="number" min="25000" max="1000000" step="1000" value="105000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="valAge" class="block text-xs font-semibold text-slate-700 mb-1">Age (Years): <span id="valAgeLabel" class="text-slate-900">3</span></label>
+                <input id="valAge" type="range" min="1" max="12" value="3" class="w-full accent-amber-500 mt-2" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="valKm" class="block text-xs font-semibold text-slate-700 mb-1">Odometer Reading (km)</label>
+                <input id="valKm" type="number" min="0" max="200000" step="1000" value="22000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="valCond" class="block text-xs font-semibold text-slate-700 mb-1">Condition</label>
+                <select id="valCond" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="1.05">Mint (Full service history)</option>
+                  <option value="1.0" selected>Good (Normal wear)</option>
+                  <option value="0.88">Fair (Needs tyres / minor work)</option>
+                  <option value="0.75">Rough (Major repair / cosmetic)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900 text-white p-5 mt-2">
+              <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Estimated Fair Price Range</div>
+              <div id="valResult" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">₹62,000 – ₹71,000</div>
+              <p class="text-xs text-slate-300 mt-2">Tip: Always verify pending traffic challans, RC transfer status, and chassis number before handing over cash.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: Earn as a Partner -->
+        <section id="panel-partner" class="tab-panel hidden">
+          <div class="mb-5">
+            <h2 class="text-xl font-bold text-slate-900">Earn With Zero Joining Fee</h2>
+            <p class="text-sm text-slate-500 mt-1">For local mechanics, spare-part sellers, used-bike dealers, and freelance inspectors.</p>
+          </div>
+          <form id="partnerForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="partRole" class="block text-xs font-semibold text-slate-700 mb-1">Your Role</label>
+                <select id="partnerRole" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="Independent Mechanic / Garage">Independent Mechanic / Garage</option>
+                  <option value="Used Two-Wheeler Dealer">Used Two-Wheeler Dealer</option>
+                  <option value="Spare Parts / Tyre / Battery Shop">Spare Parts / Tyre / Battery Shop</option>
+                  <option value="Insurance Advisor (POSP)">Insurance Advisor (POSP)</option>
+                </select>
+              </div>
+              <div>
+                <label for="partCity" class="block text-xs font-semibold text-slate-700 mb-1">City &amp; Pincode</label>
+                <input id="partCity" type="text" required placeholder="e.g. Bengaluru 560068" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="partName" class="block text-xs font-semibold text-slate-700 mb-1">Shop / Your Name</label>
+                <input id="partName" type="text" required placeholder="Business or full name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="partPhone" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Number</label>
+                <input id="partPhone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+              Apply as Free Partner
+            </button>
+          </form>
+        </section>
+
+        <!-- Confirmation Banner -->
+        <div id="resultBox" class="hidden mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+          <div class="font-bold flex items-center justify-between gap-2">
+            <span id="resultTitle">Request Logged!</span>
+            <button id="copyPayloadBtn" type="button" class="text-xs font-semibold underline hover:text-emerald-700">Copy Summary</button>
+          </div>
+          <p id="resultText" class="mt-1 text-xs text-emerald-800 whitespace-pre-line"></p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a id="waForwardLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold transition">
+              Open in WhatsApp
+            </a>
+            <button id="closeResultBtn" type="button" class="inline-flex items-center px-3 py-1.5 rounded-lg border border-emerald-300 bg-white hover:bg-emerald-100 text-emerald-900 text-xs font-semibold transition">
+              Dismiss
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Notification Feed (Demo / Local Storage) -->
+      <aside class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-bold text-slate-900">Recent Requests (Preview)</h3>
+          <button id="clearLeadsBtn" type="button" class="text-xs text-slate-500 hover:text-slate-800 underline">Clear</button>
+        </div>
+        <p class="text-xs text-slate-500 mb-3">Stored locally in your browser. Connect a free Google Form or Telegram webhook in Owner Setup for real alerts.</p>
+        <div id="leadsList" class="space-y-2.5 text-xs"></div>
+      </aside>
+    </div>
+
+    <!-- Verified Zero-Investment Earning Channels -->
+    <section class="mt-8 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
+      <h2 class="text-base font-bold text-slate-900 mb-1">Real Zero-Investment Partner Links You Can Plug In</h2>
+      <p class="text-xs text-slate-500 mb-4">Sign up directly, get your partner ID/link, and paste it into the form action or WhatsApp message in this file.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+          <div class="font-bold text-slate-900 text-sm">InsuranceDekho POSP / PBPartners</div>
+          <p class="text-slate-600 mt-1.5 leading-relaxed">Zero-investment digital onboarding (18+, PAN/KYC, 15-hr online IRDAI course). Earn on Own-Damage &amp; renewal policies.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+          <div class="font-bold text-slate-900 text-sm">Bikemech / ApnaMechanic / Spot Mechanic</div>
+          <p class="text-slate-600 mt-1.5 leading-relaxed">Existing two-wheeler service networks in India (including Bengaluru) that onboard local workshops, spare sellers, and mechanics.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+          <div class="font-bold text-slate-900 text-sm">GitHub Pages + Telegram Bot</div>
+          <p class="text-slate-600 mt-1.5 leading-relaxed">Free hosting on GitHub Pages + free scheduled workflows via GitHub Actions + instant Telegram notifications (no calls).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
+    MotoPulse India template • Zero-inventory model • Edit the <code class="bg-slate-100 px-1.5 py-0.5 rounded">CONFIG</code> object in this file to connect your WhatsApp &amp; affiliate links.
+  </footer>
+
+  <!-- Owner Setup Modal -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 p-4 flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <h3 class="text-lg font-bold text-slate-900">Owner Setup (₹0 Hosting &amp; Alerts)</h3>
+        <button id="closeGuideBtn" type="button" class="text-sm font-semibold text-slate-500 hover:text-slate-900 px-2 py-1 rounded-lg">Close</button>
+      </div>
+      <ol class="space-y-3 text-xs text-slate-700 leading-relaxed list-decimal list-inside">
+        <li>Create a free public GitHub repository named <strong>twowheeler-hub</strong>.</li>
+        <li>Upload this file as <strong>index.html</strong>.</li>
+        <li>Go to <strong>Settings → Pages → Source: Deploy from branch (main)</strong>. Your site is live free.</li>
+        <li>Open this file and replace <strong>CONFIG.WHATSAPP_NUMBER</strong> (with country code, no +) with your WhatsApp or Business number.</li>
+        <li>(Optional) Add <strong>CONFIG.GOOGLE_FORM_WEBHOOK</strong> or a GitHub Actions Telegram bot workflow to receive instant lead notifications without taking calls.</li>
+      </ol>
+      <div class="mt-4 bg-slate-900 text-slate-100 rounded-xl p-3 text-xs font-mono overflow-x-auto">
+const CONFIG = {
+  WHATSAPP_NUMBER: "919999999999",
+  INSURANCE_REF_URL: "https://your-posp-link.example"
+};
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Replace these values with your real WhatsApp number and POSP referral link before publishing
+    const CONFIG = {
+      WHATSAPP_NUMBER: "919999999999",
+      INSURANCE_REF_URL: ""
+    };
+
+    const STORAGE_KEY = "motopulse_leads_v1";
+    let lastSummary = "";
+
+    function loadLeads() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLeads(leads) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(leads.slice(0, 12)));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function formatINR(num) {
+      return "₹" + Math.round(num).toLocaleString("en-IN");
+    }
+
+    function renderLeads() {
+      const container = document.getElementById("leadsList");
+      const leads = loadLeads();
+      if (!leads.length) {
+        container.innerHTML = '<div class="text-slate-400 italic py-4 text-center border border-dashed border-slate-200 rounded-xl">No requests yet. Submit any form to see how notifications look.</div>';
+        return;
+      }
+      container.innerHTML = leads.map(item => (
+        '<div class="rounded-xl border border-slate-200 bg-slate-50 p-3">' +
+          '<div class="flex items-center justify-between gap-2 mb-1">' +
+            '<span class="font-bold text-slate-900">' + escapeHtml(item.type) + '</span>' +
+            '<span class="text-[11px] text-slate-400">' + escapeHtml(item.time) + '</span>' +
+          '</div>' +
+          '<div class="text-slate-600 leading-snug">' + escapeHtml(item.summary) + '</div>' +
+        '</div>'
+      )).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showResult(title, summary) {
+      lastSummary = summary;
+      const box = document.getElementById("resultBox");
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("resultText").textContent = summary;
+
+      const waUrl = "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(summary);
+      document.getElementById("waForwardLink").setAttribute("href", waUrl);
+      box.classList.remove("hidden");
+
+      const leads = loadLeads();
+      const now = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      leads.unshift({ type: title, summary: summary.replace(/\n/g, " • "), time: now });
+      saveLeads(leads);
+      renderLeads();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".mode-tab").forEach(btn => {
+        const active = btn.getAttribute("data-tab") === tabName;
+        btn.classList.toggle("tab-active", active);
+        btn.classList.toggle("tab-idle", !active);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== "panel-" + tabName);
+      });
+    }
+
+    function updateValuation() {
+      const price = Math.max(0, Number(document.getElementById("valPrice").value) || 0);
+      const age = Math.max(1, Number(document.getElementById("valAge").value) || 1);
+      const km = Math.max(0, Number(document.getElementById("valKm").value) || 0);
+      const cond = Number(document.getElementById("valCond").value) || 1;
+
+      document.getElementById("valAgeLabel").textContent = String(age);
+
+      // Simple India 2W depreciation heuristic: ~18% yr 1, ~11% subsequent yrs, floored at 18%
+      const ageFactor = Math.max(0.18, 0.82 * Math.pow(0.89, age - 1));
+      const excessKmPenalty = Math.max(0, (km - age * 8000) / 10000) * 0.03;
+      const kmFactor = Math.max(0.72, 1 - excessKmPenalty);
+
+      const mid = price * ageFactor * kmFactor * cond;
+      const low = Math.max(5000, Math.round((mid * 0.92) / 500) * 500);
+      const high = Math.max(low + 2000, Math.round((mid * 1.07) / 500) * 500);
+
+      document.getElementById("valResult").textContent = formatINR(low) + " – " + formatINR(high);
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".mode-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+
+    document.getElementById("navPartnerBtn").addEventListener("click", () => {
+      switchTab("partner");
+      document.getElementById("panel-partner").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("serviceForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const summary = [
+        "Service Booking",
+        "Bike: " + document.getElementById("svcBike").value.trim(),
+        "Type: " + document.getElementById("svcType").value,
+        "Area: " + document.getElementById("svcArea").value.trim() + ", " + document.getElementById("svcCity").value.trim(),
+        "Customer: " + document.getElementById("svcName").value.trim() + " (" + document.getElementById("svcPhone").value.trim() + ")"
+      ].join("\n");
+      showResult("Service Lead Ready", summary);
+      e.target.reset();
+      document.getElementById("svcCity").value = "Bengaluru";
+    });
+
+    document.getElementById("insForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const summary = [
+        "Insurance Renewal Lead",
+        "Vehicle: " + document.getElementById("insReg").value.trim().toUpperCase(),
+        "Plan: " + document.getElementById("insPlan").value,
+        "Status: " + document.getElementById("insExpiry").value,
+        "Contact: " + document.getElementById("insPhone").value.trim()
+      ].join("\n");
+      showResult("Insurance Lead Ready", summary);
+      e.target.reset();
+    });
+
+    document.getElementById("partnerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const summary = [
+        "New Partner Application",
+        "Role: " + document.getElementById("partnerRole").value,
+        "Name: " + document.getElementById("partName").value.trim(),
+        "Location: " + document.getElementById("partCity").value.trim(),
+        "WhatsApp: " + document.getElementById("partPhone").value.trim()
+      ].join("\n");
+      showResult("Partner Application Ready", summary);
+      e.target.reset();
+    });
+
+    ["valPrice", "valAge", "valKm", "valCond"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateValuation);
+      document.getElementById(id).addEventListener("change", updateValuation);
+    });
+
+    document.getElementById("copyPayloadBtn").addEventListener("click", () => {
+      const btn = document.getElementById("copyPayloadBtn");
+      const done = () => {
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy Summary"; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastSummary).then(done).catch(() => fallbackCopy(lastSummary, done));
+      } else {
+        fallbackCopy(lastSummary, done);
+      }
+    });
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    document.getElementById("closeResultBtn").addEventListener("click", () => {
+      document.getElementById("resultBox").classList.add("hidden");
+    });
+
+    document.getElementById("clearLeadsBtn").addEventListener("click", () => {
+      saveLeads([]);
+      renderLeads();
+    });
+
+    document.getElementById("openGuideBtn").addEventListener("click", () => {
+      document.getElementById("guideModal").classList.remove("hidden");
+    });
+
+    document.getElementById("closeGuideBtn").addEventListener("click", () => {
+      document.getElementById("guideModal").classList.add("hidden");
+    });
+
+    document.getElementById("guideModal").addEventListener("click", e => {
+      if (e.target.id === "guideModal") {
+        document.getElementById("guideModal").classList.add("hidden");
+      }
+    });
+
+    // Init
+    updateValuation();
+    renderLeads();
+  </script>
+</body>
+</html>
